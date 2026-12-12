@@ -43,39 +43,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # The demos of the posts: two static apps from almilo/software-that-knows
-      # (main), built from source and published next to the blog, at
-      # /eligibility/ and /ontoforms/. Both use relative paths, so they work in
-      # any folder. A change there shows here after the next deploy: push the
-      # blog, or run this workflow by hand (Actions > Run workflow).
-      - name: Checkout the demos
-        uses: actions/checkout@v7
-        with:
-          repository: almilo/software-that-knows
-          path: demos
-
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Build the eligibility demo
-        working-directory: demos/eligibility/react-bun
-        run: bun install --frozen-lockfile && bun run build
-
-      # Ontoforms' toolchain (Vite+) needs Node 24 or newer.
-      - name: Set up Node for the Ontoforms demo
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Build the Ontoforms demo
-        working-directory: demos/ontoforms
-        run: npm ci && npm run build
-
-      - name: Add the demos to the site
-        run: |
-          cp -r demos/eligibility/react-bun/dist dist/eligibility
-          cp -r demos/ontoforms/dist dist/ontoforms
-
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
